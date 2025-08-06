@@ -1,0 +1,27 @@
+{
+  "timestamp": "2025-08-01T16:32:24.092Z",
+  "modelType": "three-lstm-attention",
+  "architecture": "3-LSTM + Attention + Custom Layers",
+  "parameters": 4923734,
+  "vocabularySize": 4182,
+  "trainingExamples": 1000,
+  "epochs": 5,
+  "batchSize": 16,
+  "finalLoss": 3.957843065261841,
+  "finalValLoss": 3.752181053161621,
+  "topPredictions": [
+    {
+      "token": "о</w>",
+      "probability": "5.68"
+    },
+    {
+      "token": "а</w>",
+      "probability": "5.65"
+    },
+    {
+      "token": "е",
+      "probability": "5.43"
+    }
+  ],
+  "modelPath": "./server/neural-models/trained-three-lstm-model"
+}

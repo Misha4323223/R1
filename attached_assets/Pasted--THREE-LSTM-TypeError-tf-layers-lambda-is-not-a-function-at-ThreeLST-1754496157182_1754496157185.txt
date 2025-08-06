@@ -1,0 +1,29 @@
+❌ [THREE-LSTM] Ошибка создания модели: TypeError: tf.layers.lambda is not a function
+    at ThreeLSTMAttentionModel.createModel (/home/runner/workspace/server/neural-models/three-lstm-attention-model.cjs:114:34)
+    at ThreeLSTMAttentionModel.loadOrCreateModel (/home/runner/workspace/server/neural-models/three-lstm-attention-model.cjs:43:27)
+    at createThreeLSTMModel (/home/runner/workspace/server/neural-models/three-lstm-attention-model.cjs:298:39)
+    at BooomerangsNeuralCore.createCorrectModel (/home/runner/workspace/server/neural-network-core.cjs:715:27)
+    at BooomerangsNeuralCore.loadModelFromFile (/home/runner/workspace/server/neural-network-core.cjs:634:33)
+    at async BooomerangsNeuralCore.initialize (/home/runner/workspace/server/neural-network-core.cjs:383:29)
+    at async /home/runner/workspace/server/global-components-cache.cjs:153:7
+    at async Module.getGlobalNeuralCore (/home/runner/workspace/server/global-components-cache.cjs:174:10)
+    at async initializeSingletonSystem (/home/runner/workspace/server/index.ts:45:5)
+    at async Server.<anonymous> (/home/runner/workspace/server/index.ts:79:24)
+🔧 Компиляция модели с правильными параметрами...
+❌ Ошибка создания новой модели: TypeError: Cannot read properties of null (reading 'compile')
+    at BooomerangsNeuralCore.createCorrectModel (/home/runner/workspace/server/neural-network-core.cjs:719:13)
+    at async BooomerangsNeuralCore.loadModelFromFile (/home/runner/workspace/server/neural-network-core.cjs:634:22)
+    at async BooomerangsNeuralCore.initialize (/home/runner/workspace/server/neural-network-core.cjs:383:29)
+    at async /home/runner/workspace/server/global-components-cache.cjs:153:7
+    at async Module.getGlobalNeuralCore (/home/runner/workspace/server/global-components-cache.cjs:174:10)
+    at async initializeSingletonSystem (/home/runner/workspace/server/index.ts:45:5)
+    at async Server.<anonymous> (/home/runner/workspace/server/index.ts:79:24)
+   Параметры модели: { vocabSize: 4182, embeddingDim: 256, maxSequenceLength: 128 }
+❌ Ошибка загрузки модели: TypeError: Cannot read properties of null (reading 'compile')
+    at BooomerangsNeuralCore.createCorrectModel (/home/runner/workspace/server/neural-network-core.cjs:719:13)
+    at async BooomerangsNeuralCore.loadModelFromFile (/home/runner/workspace/server/neural-network-core.cjs:634:22)
+    at async BooomerangsNeuralCore.initialize (/home/runner/workspace/server/neural-network-core.cjs:383:29)
+    at async /home/runner/workspace/server/global-components-cache.cjs:153:7
+    at async Module.getGlobalNeuralCore (/home/runner/workspace/server/global-components-cache.cjs:174:10)
+    at async initializeSingletonSystem (/home/runner/workspace/server/index.ts:45:5)
+    at async Server.<anonymous> (/home/runner/workspace/server/index.ts:79:24)

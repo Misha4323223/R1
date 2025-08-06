@@ -1,0 +1,85 @@
+📊 ТЕКУЩЕЕ СОСТОЯНИЕ СИСТЕМЫ
+✅ ЧТО УЖЕ ЕСТЬ:
+
+    Модель обучена: 4,923,734 параметра, 5 эпох, loss=3.96
+    Архитектура готова: 3-LSTM + Attention + Custom Layers
+    BPE токенизатор: 4182 токена с русским словарем
+    Специальные токены: <PAD>=0, <UNK>=1, <BOS>=2, <EOS>=3
+
+⚠️ ЧТО ТРЕБУЕТ ИСПРАВЛЕНИЯ:
+
+    НЕТ mask_zero=true в Embedding слое
+    НЕТ teacher forcing для диалогов
+    КАСТОМНЫЕ СЛОИ ОТСУТСТВУЮТ - модель ссылается на несуществующий файл
+    НЕТ диалогового формата обучения
+
+🎯 МОЙ ОКОНЧАТЕЛЬНЫЙ ПЛАН
+📌 ЭТАП 1: ИСПРАВЛЕНИЕ АРХИТЕКТУРЫ (45 мин)
+
+// 1. Создам кастомные слои (которых нет!)
+class AttentionSumLayer extends tf.layers.Layer {}
+class ContextRepeatLayer extends tf.layers.Layer {}  
+class LastStepLayer extends tf.layers.Layer {}
+
+// 2. Исправлю Embedding слой
+embedding = tf.layers.embedding({
+  inputDim: 4182,
+  outputDim: 256,
+  maskZero: true,  // ← ДОБАВЛЮ ЭТО!
+  inputLength: 128
+});
+
+📌 ЭТАП 2: ДИАЛОГОВЫЕ ДАННЫЕ (60 мин)
+
+// Создам 8000 пар в правильном формате
+const dialogues = [
+  {
+    input: "где моя посылка?",
+    output: "ваш заказ в пути, доставка завтра"
+  }
+];
+
+// Teacher forcing формат:
+X = [<BOS>, где, моя, посылка, ?]      // input tokens
+Y = [где, моя, посылка, ?, <EOS>]      // target shifted by 1
+
+📌 ЭТАП 3: ОБНОВЛЕНИЕ ОБУЧЕНИЯ (40 мин)
+
+const trainingConfig = {
+  loss: 'sparseCategoricalCrossentropy',
+  optimizer: 'adam',
+  batchSize: 32,
+  epochs: 10,                    // ← 10 ЭПОХ!
+  validationSplit: 0.1,
+  shuffle: true,
+  callbacks: [
+    tf.callbacks.earlyStopping({
+      monitor: 'val_loss',
+      patience: 2
+    })
+  ]
+};
+
+📌 ЭТАП 4: ГЕНЕРАЦИЯ С START/END ТОКЕНАМИ (30 мин)
+
+async generateResponse(input) {
+  // Начинаю с <BOS>=2
+  let tokens = [2, ...this.tokenize(input)];
+  
+  for (let i = 0; i < 64; i++) {
+    const predictions = await this.model.predict(tf.tensor2d([tokens]));
+    const nextToken = this.sampleToken(predictions);
+    
+    if (nextToken === 3) break; // <EOS>=3
+    tokens.push(nextToken);
+  }
+  
+  return this.detokenize(tokens.slice(1)); // убираю <BOS>
+}
+
+🚨 КРИТИЧЕСКИЕ ПРОБЛЕМЫ, КОТОРЫЕ РЕШУ:
+
+    Кастомные слои отсутствуют - создам файл server/neural-models/three-lstm-attention-model.cjs
+    mask_zero отсутствует - пересоздам модель с правильным Embedding
+    Нет диалогового обучения - создам генератор 8000 пар + teacher forcing
+    Batch size = 1 - исправлю на 32 для эффективности

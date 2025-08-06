@@ -1,0 +1,10 @@
+{
+  "retrainingDate": "2025-07-27T09:41:13.756Z",
+  "realTensorFlowTraining": true,
+  "trainingPairs": 10,
+  "epochs": 5,
+  "trainingSteps": 10,
+  "averageLoss": 8.224033069610595,
+  "corpusType": "quality-russian-dialogues-tensorflow",
+  "modelType": "6-layer-transformer-retrained"
+}
